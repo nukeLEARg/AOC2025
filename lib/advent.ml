@@ -155,7 +155,7 @@ let split_number n =
 ;;
 
 module Pos = struct
-  type t = int * int
+  type t = int * int [@@deriving hash]
 
   let compare (x1, y1) (x2, y2) =
     match Int.compare x1 x2 with
@@ -266,3 +266,33 @@ let rec matrix_transpose list_of_lists =
     let rest_matrix = List.map ~f:List.tl_exn rows in
     first_col :: matrix_transpose rest_matrix
 ;;
+
+module Vec3 = struct
+  type t =
+    { x : float
+    ; y : float
+    ; z : float
+    }
+
+  let dist t1 t2 =
+    let dx = t1.x -. t2.x in
+    let dy = t1.y -. t2.y in
+    let dz = t1.z -. t2.z in
+    Float.hypot dx (Float.hypot dy dz)
+  ;;
+
+  let dist_sq t1 t2 =
+    let dx = t1.x -. t2.x in
+    let dy = t1.y -. t2.y in
+    let dz = t1.z -. t2.z in
+    (dx *. dx) +. (dy *. dy) +. (dz *. dz)
+  ;;
+
+  let parse_string (str : string) : t =
+    match String.split str ~on:',' |> List.map ~f:float_of_string with
+    | x :: y :: z :: _ -> { x; y; z }
+    | _ -> raise (Invalid_argument "bad position data")
+  ;;
+
+  let print t = printf "(%f,%f,%f)" t.x t.y t.z
+end
