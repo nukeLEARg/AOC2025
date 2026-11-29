@@ -21,7 +21,7 @@ let find_areas (points : (int * int) list) : rectangle list =
 
 let () =
   let lines =
-    read_lines "./inputs/d09/test.txt"
+    read_lines "./inputs/d09/bot.txt"
     |> List.map ~f:(fun str ->
       match String.split str ~on:',' with
       | x :: y :: _ -> int_of_string x, int_of_string y
